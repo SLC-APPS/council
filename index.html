@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>議會年曆 2027</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2a1642">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="議會年曆">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15121b);--ink:light-dark(#1d1726,#efeaf6);--mute:light-dark(#625a6d,#aea7bb);--rule:light-dark(#d9d2e2,#3a3347);
+--vio:light-dark(#5b2a86,#b48ae0);--grn:light-dark(#2f7d4f,#6fc495);--gld:light-dark(#c99a1e,#e6c35a);--red:light-dark(#b3261e,#f07a6f);--act:light-dark(#c8431c,#ff8a64);--lit:light-dark(#4a2170,#d3b5f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;line-height:1.1;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gld);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header,.bar,.all{padding-inline:max(1.6vw,16px)}
+header{padding-top:24px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+h1{font-size:clamp(32px,4vw,48px)}
+header p{margin:0;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:14px}
+.chip{min-height:44px;padding:6px 16px;border-radius:99px;border:1px solid var(--rule);background:none;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin-right:8px}.seg button{border:0;background:none;min-height:42px;padding:6px 20px;font-weight:700;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+[hidden]{display:none!important}
+.chip:disabled{opacity:.4;cursor:default}.go{background:var(--act);color:var(--bg);border-color:var(--act)}.gap{width:12px}#st{margin-left:auto;font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);flex-basis:100%}
+.key i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.key .o{border-radius:50%}.key .h{background:none;border:2px solid var(--act)}
+.key b{color:var(--red)}
+</style>
+<header><h1>議會年曆 2027</h1><p id="sub">聖老楞佐堂</p><p id="st" role="status">載入中…</p></header>
+<div class="bar">
+<div class="seg" role="group" aria-label="檢視方式"><button id="v-soon">未來三個月</button><button id="v-month">月曆</button><button id="v-linear">線性</button></div><button class="chip" id="more" aria-expanded="false" aria-controls="flt">篩選</button><div id="flt">
+<button class="chip" id="f-lit">禮儀</button><button class="chip" id="f-act">活動</button><button class="chip" id="f-rec">每月恆常</button><button class="chip" id="f-hol">公眾假期</button><button class="chip" id="f-und">未定日期</button><button class="chip" id="f-hid">顯示已取消／已隱藏</button><button class="chip" id="list">逐項顯示／隱藏</button></div>
+<span class="gap"></span><button class="chip go" id="add">新增項目</button><button class="chip" id="revs">過往檢討</button><button class="chip" id="undo" disabled>復原</button><button class="chip" id="who">編輯者登入</button><button class="chip" id="inst" hidden>安裝到手機</button>
+<div class="key"><span><i style="--c:var(--vio)"></i>將臨／四旬期</span><span><i style="--c:var(--gld)"></i>聖誕／復活期</span><span><i style="--c:var(--red)"></i>逾越三日慶典</span><span><i style="--c:var(--grn)"></i>常年期</span><span><i class="o" style="--c:var(--lit)"></i>禮儀</span><span><i class="o" style="--c:var(--act)"></i>活動</span><span><i class="o h"></i>待補或建議</span><span><b>？</b> 待核對</span></div>
+</div>
+<style>
+.scroll{overflow-x:auto}
+#cal{min-width:1240px;padding-inline:max(1.6vw,16px)}
+.r{display:grid;grid-template-columns:58px minmax(0,1fr)}
+.r>h2{font-size:23px;padding:5px 6px 0 0;position:sticky;left:0;z-index:4;background:var(--bg);border-top:2px solid var(--ink)}
+.t{position:relative;border-top:2px solid var(--ink)}
+.wd .t,.wd>span{border:0}
+.wd .t{display:grid;grid-template-columns:repeat(37,minmax(0,1fr));font-size:13px;color:var(--mute);text-align:center;padding-block:2px}
+.wd .s{color:var(--red);font-weight:700}
+.d{position:absolute;top:0;bottom:0;border:0;border-right:1px solid var(--bg);padding:3px 0 0;text-align:center;vertical-align:top;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums;cursor:pointer;background:color-mix(in srgb,var(--s) 11%,var(--bg));display:flex;justify-content:center;align-items:flex-start}
+.d.we{background:color-mix(in srgb,var(--s) 23%,var(--bg))}
+.d.ph{color:var(--red);font-weight:700}
+.d.now{box-shadow:inset 0 0 0 2px var(--ink)}
+.e{position:absolute;height:20px;border:0;background:none;padding:0;font-size:13px;line-height:20px;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:4px;font-weight:500;z-index:2}
+.e::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);border:2px solid var(--c);flex:none}
+.e.soft::before{background:var(--bg)}
+.e.flip{flex-direction:row-reverse}
+.e:hover{text-decoration:underline}
+.e b{color:var(--red)}
+.e.span{background:var(--c);color:var(--bg);border-radius:4px;padding:0 6px;overflow:hidden}
+.e.span::before{display:none}
+.e.hol{color:var(--red);font-weight:400}.e.hol::before{display:none}
+.e.hol.span{background:none;border:1px solid var(--red);line-height:18px}
+.e.rec{color:var(--mute);font-weight:400;justify-content:center;font-size:13px;letter-spacing:-.03em}.e.rec::before{display:none}
+.u{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-top:1px dashed var(--rule);z-index:3;font-size:13px;line-height:22px;padding:3px 0;display:flex;flex-wrap:wrap;gap:0 14px;color:var(--mute)}
+.u button{border:0;background:none;padding:0;color:var(--act)}.u .lit{color:var(--lit)}
+.u button:hover{text-decoration:underline}
+.e[data-id],.u button{cursor:grab;user-select:none;-webkit-user-select:none}
+.e.off,.u .off{opacity:.45;text-decoration:line-through}
+.d.drop{background:var(--gld);box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}.u.drop{background:color-mix(in srgb,var(--gld) 45%,var(--bg))}
+.ro .e[data-id],.ro .u button,.ro .ev{cursor:pointer}
+.drag,.drag *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+#gh{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:6px;font-size:14px;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;z-index:60;font-size:15px;max-width:calc(100vw - 32px)}
+#toast:empty,#gh:empty{display:none}
+.all{padding-block:18px 36px;font-size:13px;color:var(--mute)}
+.all .u{position:static;border:0;font-size:15px;margin-bottom:8px}
+</style>
+<style>
+#flt{display:contents}#more{display:none}
+#sv{padding-inline:max(1.6vw,16px);max-width:820px}
+#sv h2{font-size:18px;margin:22px 0 2px;display:flex;gap:10px;align-items:baseline;border-top:3px solid var(--s);padding-top:9px}#sv h2 small{font:400 14px/1.4 "Noto Sans TC",sans-serif;color:var(--mute)}#sv h2.t0{color:var(--act)}#sv h2.mo{font-size:27px;border:0;margin-top:30px;padding:0}#sv h2.mo+h2{margin-top:8px}.rng{margin:14px 0 -14px;color:var(--mute);font-size:14px}
+#sv .ev{grid-template-columns:6.6em minmax(0,1fr)}#sv .ev .tm{grid-row:auto}#sv .ev .ti{grid-row:auto;grid-column:auto}
+.pre{border:1px solid var(--rule);border-radius:12px;padding:4px 14px;margin-top:6px}.pre summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}.pre summary::after{content:"＋";margin-left:auto;color:var(--mute)}.pre[open] summary::after{content:"－"}
+#sv .pre .ev{border:0;border-top:1px solid var(--rule)}
+.rv{border-top:1px solid var(--rule);padding:10px 0;margin-top:10px}.rv p{white-space:pre-line}#ov h4{margin:18px 0 0;font-size:16px}
+a.chip{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
+@media(max-width:720px){header{padding-top:max(16px,env(safe-area-inset-top))}h1{font-size:27px}#sub{display:none}.gap{display:none}.bar{padding-block:10px}.seg{margin-right:0;flex:1 0 100%}.seg button{flex:1;padding:6px 8px}
+#more{display:inline-block}#flt{display:none;flex-basis:100%;flex-wrap:wrap;gap:8px}#flt.on{display:flex}.key{display:none}#lv~.all,.all{padding-bottom:calc(36px + env(safe-area-inset-bottom))}}
+</style>
+<div id="sv" hidden></div>
+<div class="scroll" id="lv" tabindex="0" aria-label="2027 全年線性年曆"><div id="cal"></div></div>
+<style>
+#mv{padding-inline:max(1.6vw,16px);max-width:1320px;margin-inline:auto}
+#ys{display:block;width:100%;height:190px}#ys text{font:13px "Noto Sans TC",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;margin-top:22px}
+@media(max-width:1000px){.ms{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:720px){.ms{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.ms{grid-template-columns:minmax(0,1fr)}}
+.ms h2{font-size:20px;margin-bottom:6px}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-size:13px}.g span{color:var(--mute)}
+.md{position:relative;aspect-ratio:1/1.05;border:0;border-radius:5px;padding:3px 0 0;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums;display:block;background:color-mix(in srgb,var(--s) 15%,var(--bg));cursor:pointer}
+.md.has{font-weight:700}.md.ph{color:var(--red)}.md.now{box-shadow:inset 0 0 0 2px var(--ink)}.md.drop{background:var(--gld);box-shadow:inset 0 0 0 2px var(--ink)}
+.md i{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:2px}.md i b{width:5px;height:5px;border-radius:50%;background:var(--c)}.md i .w{width:11px;border-radius:3px}
+.am{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 26px;border-top:3px solid var(--s);padding-top:12px;margin-top:30px}.am h2{font-size:27px}
+@media(max-width:720px){.am{grid-template-columns:minmax(0,1fr)}}
+.ev{display:grid;grid-template-columns:4.4em 6.6em minmax(0,1fr);gap:2px 12px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--rule);background:none;padding:9px 4px;cursor:pointer;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none}
+.ev:hover{background:color-mix(in srgb,var(--ink) 5%,var(--bg))}.ev small{display:block;font-size:13px;color:var(--mute)}.ev .tm{color:var(--mute)}
+.ev .ti::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--c);vertical-align:1px}.ev.off{opacity:.45;text-decoration:line-through}.ev.rec .ti{color:var(--mute)}.ev b{color:var(--red)}
+@media(max-width:480px){.ev{grid-template-columns:4.2em minmax(0,1fr)}.ev .tm{grid-row:2;font-size:13px}.ev .ti{grid-row:1/3;grid-column:2}}
+.am .u{position:static;border:0;padding:8px 4px;background:none}
+</style>
+<div id="mv" hidden><svg id="ys" aria-label="全年禮儀季節及活動"></svg><div class="ms" id="ms"></div><div id="ag"></div></div>
+<div class="all"><div class="u" id="gen"></div><p id="src">更改會即時寫入「日程」；已公開的項目會同時更新網站年曆。Google 行事曆須另行更新。隱藏項目只影響你自己的畫面。</p></div>
+<style>
+#ov{border:0;padding:20px 22px;width:min(500px,calc(100vw - 32px));max-height:85vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:12px}
+#ov::backdrop{background:#0a061088}
+#ov h3{font-size:22px;margin:16px 0 4px}#ov p{margin:2px 0}#ov .m{color:var(--mute);font-size:14px}#ov .q{color:var(--red)}
+#x{float:right;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;margin:-10px -12px 0 0}
+#ov form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+#ov label{font-size:14px;color:var(--mute);display:block}#ov .w{grid-column:1/-1}
+#ov input:not([type=checkbox]),#ov select,#ov textarea{display:block;width:100%;min-height:44px;font:16px/1.4 inherit;font-family:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:3px}
+#ov input[type=checkbox]{width:20px;height:20px;accent-color:var(--act);vertical-align:-4px;margin:0 8px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.day{display:block;width:100%;text-align:start;border:0;border-top:1px solid var(--rule);background:none;padding:10px 0;cursor:pointer}.day:hover b{text-decoration:underline}
+.li{display:grid;grid-template-columns:28px 4.5em minmax(0,1fr);align-items:center;min-height:40px;border-top:1px solid var(--rule);font-size:15px!important;color:var(--ink)!important}
+.li span{color:var(--mute);font-size:13px}
+@media print{#st,#toast,.gap,.bar .chip{display:none}.scroll{overflow:visible}#cal{min-width:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.r{break-inside:avoid}@page{size:A3 landscape;margin:8mm}}
+</style>
+<div id="gh"></div><div id="toast" role="status"></div>
+<dialog id="ov" aria-label="詳情"><button id="x" aria-label="關閉">×</button><div id="in"></div></dialog>
+<script>
+{
+const PUB=false,L="lit",A="act",esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const HOL=[["1-1",,"元旦"],["2-6","2-9","農曆新年"],["3-26","3-29","復活節假期"],["4-5",,"清明節"],["5-1",,"勞動節"],["5-13",,"佛誕"],["6-9",,"端午節"],["7-1",,"特區紀念日"],["9-15",,"中秋節",1],["9-16",,"中秋翌日"],["10-1",,"國慶日"],["10-8",,"重陽節"],["12-25",,"聖誕節"],["12-27",,"聖誕節後第一個周日"]];
+const SE=[["1-1","gld","聖誕期"],["1-11","grn","常年期"],["2-10","vio","四旬期"],["3-25","red","逾越三日慶典"],["3-28","gld","復活期"],["5-17","grn","常年期"],["11-28","vio","將臨期"],["12-25","gld","聖誕期"]];
+const N=s=>{const[m,d]=s.split("-");return m*100+ +d},wdOf=(m,d)=>new Date(2027,m-1,d).getDay(),W="日一二三四五六";
+const sea=k=>SE.filter(s=>N(s[0])<=k).pop();
+const hol=HOL.map(([a,b,ti,no])=>({a:N(a),b:N(b||a),ti,k:"hol",no,t:""}));
+const $=i=>document.getElementById(i);let base=new Map(),hid=new Set();try{hid=new Set(JSON.parse(localStorage.getItem("slcc-hide")||"[]"))}catch(e){}
+let V="linear",saved={},pend={},db=null,mode="load",drag=null,undo=[],late=0;
+const get=id=>(id in pend?pend[id]:saved[id])||base.get(id);
+const all=()=>[...new Set([...base.keys(),...Object.keys(saved),...Object.keys(pend)])].map(get).filter(Boolean).map(e=>({...e,hide:hid.has(e.id)||e.st=="取消"}));
+const F={lit:1,act:1,rec:1,hol:1,und:1,hid:0},cal=$("cal"),cx=document.createElement("canvas").getContext("2d");
+try{Object.assign(F,JSON.parse(localStorage.getItem("slcc-linear")||"{}"))}catch(e){}
+const now=new Date(),nk=now.getFullYear()==2027?(now.getMonth()+1)*100+now.getDate():0;
+const st1=t=>(t||"").split("–")[0].replace(/^0/,""),srt=(x,y)=>x.a-y.a||st1(x.t).padStart(5,"0").localeCompare(st1(y.t).padStart(5,"0"));
+const lab=e=>(e.t&&!/、/.test(e.t)?st1(e.t)+" ":"")+(e.l||e.ti);
+const fmt=k=>`${k/100|0}月${k%100}日`,seen=e=>!e.hide||F.hid,off=e=>e.hide?" off":"";
+const dt=k=>new Date(2027,(k/100|0)-1,k%100),key=d=>(d.getMonth()+1)*100+d.getDate(),days=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
+const plus=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return d.getFullYear()<2027?101:d.getFullYear()>2027?1231:key(d)};
+
+function draw(){
+ if(drag?.on){late=1;return}
+ for(const v of ["soon","linear","month"])$("v-"+v).setAttribute("aria-pressed",V==v);
+ $("lv").hidden=V!="linear";$("sv").hidden=V!="soon";$("mv").hidden=V!="month";
+ V=="soon"?soon():V=="month"?month():linear();
+ $("gen").dataset.m=0;$("gen").innerHTML=F.und&&!PUB?"全年未定日期："+und(all().filter(e=>seen(e)&&!e.a&&!e.m)):"";
+ if($("undo"))$("undo").disabled=!undo.length;
+}
+const col=k=>`var(--${k=="hol"?"red":k=="rec"?"mute":k})`,span=e=>`${e.a/100|0}/${e.a%100}`+(e.b>e.a?`–${e.b/100|0}/${e.b%100}`:"");
+function month(){
+ const E=all().filter(e=>seen(e)&&F[e.k]&&(e.a||F.und)).sort(srt),on=E.filter(e=>e.a);let g="",a="";
+ for(let m=1;m<=12;m++){const dn=new Date(2027,m,0).getDate();
+  g+=`<div><h2>${m}月</h2><div class="g">${[...W].map(w=>`<span>${w}</span>`).join("")}${"<span></span>".repeat(wdOf(m,1))}`;
+  for(let d=1;d<=dn;d++){const k=m*100+d,w=wdOf(m,d),l=on.filter(e=>k>=e.a&&k<=e.b),ph=F.hol&&hol.some(e=>!e.no&&k>=e.a&&k<=e.b);
+   g+=`<button class="md${l.length?" has":""}${ph||!w?" ph":""}${k==nk?" now":""}" data-k="${k}" style="--s:var(--${sea(k)[1]})" aria-label="${fmt(k)} 星期${W[w]}${l.length?`，${l.length} 項`:""}">${d}<i>${l.slice(0,4).map(e=>`<b${e.b>e.a?' class="w"':""} style="--c:${col(e.k)}"></b>`).join("")}</i></button>`}
+  g+="</div></div>";
+  const L=[...on.filter(e=>(e.a/100|0)==m),...(F.hol?hol.filter(e=>(e.a/100|0)==m):[])].sort(srt),U=E.filter(e=>!e.a&&e.m==m);
+  a+=`<div class="am" style="--s:var(--${sea(m*100+15)[1]})"><div><h2>${m}月</h2></div><div>${L.map(e=>`<button class="ev ${esc(e.k)}${off(e)}" ${e.id?`data-id="${esc(e.id)}"`:`data-k="${e.a}"`} style="--c:${col(e.k)}"><span>${span(e)}<small>星期${W[dt(e.a).getDay()]}</small></span><span class="tm">${esc(e.t)}</span><span class="ti">${esc(e.ti)}${e.q?"<b>？</b>":""}${e.p?`<small>${esc(e.p)}</small>`:""}</span></button>`).join("")}${F.und&&!PUB?`<div class="u" data-m="${m}">未定日期：${und(U)}</div>`:""}</div></div>`}
+ $("ms").innerHTML=g;$("ag").innerHTML=a;band(on.filter(e=>e.k!="rec"))}
+function band(E){const s=$("ys"),w=s.clientWidth;if(!w)return;const x=k=>days(101,k)/365*w,u=w/365,by=84,bh=44,st={};let o="";
+ SE.forEach((z,i)=>{const a=x(N(z[0])),b=SE[i+1]?x(N(SE[i+1][0])):w;o+=`<rect x="${a}" y="${by}" width="${b-a}" height="${bh}" fill="var(--${z[1]})"/>`;if(b-a>70)o+=`<text x="${(a+b)/2}" y="${by+27}" text-anchor="middle" style="fill:var(--bg);stroke:none;font-weight:700">${z[2]}</text>`});
+ for(let m=1;m<=12;m++)o+=`<path d="M${x(m*100+1)} ${by-4}v${bh+8}" stroke="var(--bg)" stroke-width="2"/><text x="${x(m*100+1)+w/24}" y="184" text-anchor="middle">${w<520?m:m+"月"}</text>`;
+ for(const e of E){const up=e.k=="lit",c=col(e.k);if(e.b>e.a){o+=`<rect x="${x(e.a)}" y="${up?by-14:by+bh+8}" width="${x(e.b)+u-x(e.a)}" height="7" rx="3.5" fill="${c}"/>`;continue}
+  const n=st[e.a+e.k]=(st[e.a+e.k]||0)+1,R=w<520?2.4:3.2,h=(n-1)*(R*2+1.5)+R+6;if(n<9)o+=`<circle cx="${x(e.a)+u/2}" cy="${up?by-h:by+bh+h}" r="${R}" fill="${c}"/>`}
+ if(w>640)for(const[k,t]of[[328,"復活節"],[814,"主保瞻禮"],[1225,"聖誕節"]])o+=`<text x="${Math.min(x(k),w-24)}" y="16" text-anchor="middle" style="font-weight:700">${t}</text>`;
+ s.innerHTML=o}
+function linear(){
+ const tw=Math.max(1240,document.documentElement.clientWidth)-2*Math.max(16,.016*innerWidth)-58,cw=tw/37,A0=all().filter(seen);
+ cx.font='500 13px "Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif';
+ let o=`<div class="r wd"><span></span><div class="t">${[...Array(37)].map((_,i)=>`<span class="${i%7?"":"s"}">${W[i%7]}</span>`).join("")}</div></div>`;
+ for(let m=1;m<=12;m++){
+  const of=wdOf(m,1),dn=new Date(2027,m,0).getDate(),lanes=[],pc=x=>(x/tw*100).toFixed(3)+"%";let c="",h="";
+  const put=(x0,x1)=>{let i=0;while((lanes[i]||(lanes[i]=[])).some(([a,b])=>x0<b+4&&x1>a-4))i++;lanes[i].push([x0,x1]);return 25+i*21};
+  const list=[...(F.hol?hol:[]),...A0.filter(e=>e.a&&e.k!="rec"&&F[e.k])].filter(e=>e.a<=m*100+dn&&e.b>=m*100+1)
+   .sort((x,y)=>(y.k=="hol")-(x.k=="hol")||(y.b>y.a)-(x.b>x.a)||srt(x,y));
+  for(const e of list){const s=Math.max(e.a,m*100+1)%100,z=Math.min(e.b,m*100+dn)%100,x=(of+s-1)*cw,sp=e.b>e.a,D=e.id?`data-id="${esc(e.id)}"`:`data-k="${e.a}"`;
+   const w=cx.measureText(lab(e)).width+(e.k=="hol"?3:17)+(e.q?14:0),c0=`e ${esc(e.k)}${e.s?" soft":""}${off(e)}`,sty=`--c:var(--${e.k=="hol"?"red":esc(e.k)})`,tx=esc(lab(e))+(e.q?"<b>？</b>":"");
+   if(sp){const y=put(x,x+(z-s+1)*cw);h+=`<button class="${c0} span" ${D} title="${esc(e.ti)}" style="${sty};left:${pc(x)};width:${pc((z-s+1)*cw)};top:${y}px">${esc(lab(e))}${e.q?" ？":""}</button>`}
+   else if(x+w+4>tw){const r=x+cw-6,y=put(r-w,r);h+=`<button class="${c0} flip" ${D} style="${sty};right:${pc(tw-r)};top:${y}px"><span>${tx}</span></button>`}
+   else{const y=put(x+3,x+3+w);h+=`<button class="${c0}" ${D} style="${sty};left:${pc(x+3)};top:${y}px"><span>${tx}</span></button>`}}
+  let H=27+lanes.length*21;
+  if(F.rec){const cnt={};let mx=1;A0.filter(e=>e.k=="rec"&&(e.a/100|0)==m).forEach(e=>{const i=cnt[e.a]=(cnt[e.a]||0)+1;mx=Math.max(mx,i);
+    h+=`<button class="e rec${off(e)}" data-id="${esc(e.id)}" title="${esc(e.ti)}" style="left:${pc((of+e.a%100-1)*cw)};width:${pc(cw)};top:${H-22+i*21}px">${esc((e.l||e.ti).slice(0,2))}</button>`});H+=1+mx*21}
+  H=Math.max(H,62);if(F.und&&!PUB)H+=30;
+  for(let d=1;d<=dn;d++){const k=m*100+d,w=(of+d-1)%7,ph=hol.some(e=>!e.no&&k>=e.a&&k<=e.b);
+   c+=`<button class="d${w%6?"":" we"}${ph||!w?" ph":""}${k==nk?" now":""}" data-k="${k}" aria-label="${fmt(k)} 星期${W[w]}" style="--s:var(--${sea(k)[1]});left:${pc((of+d-1)*cw)};width:${pc(cw)}">${d}</button>`}
+  o+=`<div class="r"><h2>${m}月</h2><div class="t" style="height:${H}px">${c}${h}${F.und&&!PUB?`<div class="u" data-m="${m}">未定日期：${und(A0.filter(e=>!e.a&&e.m==m))}</div>`:""}</div></div>`}
+ cal.innerHTML=o;
+ for(const u of cal.querySelectorAll(".u")){const r=u.closest(".t"),x=u.scrollHeight-29;if(r&&u.offsetHeight>32)r.style.height=r.offsetHeight+u.offsetHeight-30+"px"}
+}
+const T0=new Date();T0.setHours(0,0,0,0);
+const away=k=>Math.round((dt(k)-T0)/864e5),when=n=>n<0?"進行中":n==0?"今天":n==1?"明天":n<14?n+" 日後":Math.floor(n/7)+" 星期後";
+const dd=d=>(d.getFullYear()!=2027?d.getFullYear()+"年":"")+(d.getMonth()+1)+"月"+d.getDate()+"日";
+let META={prep:[],reviews:[],forms:{}},acts=new Map(),SN=3;
+const prepOf=e=>e.act?META.prep.find(p=>p.name==e.act&&p.weeks>0&&!p.monthly):null;
+const until=()=>{const d=new Date(T0);d.setMonth(d.getMonth()+SN);return d.getFullYear()<2027?0:d.getFullYear()>2027?1231:key(d)};
+const row=(e,sub)=>`<button class="ev ${esc(e.k)}${off(e)}" ${e.id?`data-id="${esc(e.id)}"`:`data-k="${e.a}"`} style="--c:${col(e.k)}"><span class="tm">${esc(e.b>e.a?span(e):e.t||(e.k=="hol"?"假期":"全日"))}</span><span class="ti">${esc(e.ti)}${sub||(e.p?`<small>${esc(e.p)}</small>`:"")}</span></button>`;
+function soon(){const L=[...all().filter(e=>e.a&&seen(e)&&F[e.k]),...(F.hol?hol:[])].filter(e=>away(e.b)>=0).sort((x,y)=>x.a-y.a||(y.k=="hol")-(x.k=="hol")||srt(x,y)),done={},P=[],U=until(),N=L.filter(e=>e.a<=U);let mo=0;
+ for(const e of L){const p=e.id&&!e.hide&&prepOf(e),n=e.a&&away(e.a);if(p&&!done[e.act]){done[e.act]=1;if(n>0&&n<=p.weeks*7)P.push([e,n])}}
+ let o=P.length?`<details class="pre"${$("sv").querySelector(".pre")?.open?" open":""}><summary>現在應準備的活動（${P.length}）</summary>${P.map(([e,n])=>row(e,`<small>${when(n)}　${e.c||e.g?"負責："+esc([e.g,e.c].filter(Boolean).join("、")):"未填負責人"}</small>`)).join("")}</details>`:"",d=0;
+ if(U)o+=`<p class="rng">${dd(T0)} 至 ${T0.getFullYear()<2027?"2027年":""}${dd(dt(U))} · 共 ${N.filter(e=>e.id).length} 項</p>`;
+ for(const e of N){const m=e.a/100|0;if(m!=mo){mo=m;o+=`<h2 class="mo">${m}月<small>${N.filter(x=>x.id&&(x.a/100|0)==m).length} 項</small></h2>`}if(e.a!=d){d=e.a;const n=away(d);o+=`<h2 class="${n<1?"t0":""}" style="--s:var(--${sea(d)[1]})">${fmt(d)} 星期${W[dt(d).getDay()]}<small>${when(n)}</small></h2>`}o+=row(e)}
+ $("sv").innerHTML=o+(L.length>N.length?`<p style="margin:18px 0"><button class="chip" id="b-more">再顯示三個月</button></p>`:L.length?"":`<p>${mode=="load"?"載入中…":"沒有將來的項目"}</p>`)}
+const und=u=>u.map(e=>`<button class="${esc(e.k)}${off(e)}" data-id="${esc(e.id)}">${esc(e.ti)}</button>`).join("");
+
+/* saving */
+let tt;const toast=x=>{$("toast").textContent=x;clearTimeout(tt);tt=setTimeout(()=>$("toast").textContent="",4000)};
+let RO=false,stamp="";
+const role=ro=>{RO=ro;document.body.classList.toggle("ro",ro);$("add").hidden=$("undo").hidden=ro;$("sub").textContent=ro?"聖老楞佐堂 · 只供查看，點選項目可看詳情":"聖老楞佐堂 · 拖動項目可改日期，點選可編輯";$("src").hidden=ro;$("who").textContent=ro?"編輯者登入":"登出編輯"};
+const status=()=>{if($("st"))$("st").textContent={load:"載入中…",ok:Object.keys(pend).length?"儲存中…":RO?"只供查看":"更改會自動儲存",off:"離線 · 資料截至 "+stamp,mem:"此檢視不能儲存，更改只留在此分頁",err:"未能載入已儲存的更改，請重新整理"}[mode]};
+/* Each item is one row of 日程. raw() turns the page's item back into that row. */
+const SHORT=[["耶穌聖嬰","聖嬰"],["首星期五","首五"],["首星期六","首六"],["兒童明供","兒童"],["喜樂同行","同行"],["每月一聚","茶座"]];
+const ymd=s=>s?+s.slice(5,7)*100+ +s.slice(8):0;
+const item=o=>{const a=ymd(o.date),z=o.start=="全日"?"":o.start+(o.end?"–"+o.end:"");
+ return{id:o.id,rev:o.rev,a,b:Math.max(a,ymd(o.date2)),t:z,ti:o.title,cat:o.cat,rec:o.rec,k:o.rec?"rec":o.cat=="禮儀"?L:A,st:o.status,s:o.status!="已確定"?1:0,pub:o.pub,p:o.place,n:o.note,ni:o.inote,g:o.group,c:o.coord,c2:o.dep,m:o.month,st0:o.start,act:acts.get(o.id)||"",
+  l:o.rec?(SHORT.find(x=>o.title.includes(x[0]))||[0,o.title.replace(/[「」]/g,"").slice(0,2)])[1]:undefined}};
+const raw=e=>{const[s,z]=(e.t||"").split("–");return{id:e.id,date:iso(e.a),date2:e.b>e.a?iso(e.b):"",start:s||(e.b>e.a||e.st0=="全日"?"全日":""),end:z||"",title:e.ti,cat:e.cat,rec:!!e.rec,place:e.p||"",status:e.st,pub:!!e.pub,note:e.n||"",group:e.g||"",coord:e.c||"",dep:e.c2||"",inote:e.ni||"",month:e.a?e.a/100|0:e.m||0}};
+const cred={who:"",code:""};try{Object.assign(cred,JSON.parse(localStorage.getItem("slcc-cred")||"{}"))}catch(e){}
+/* The council link carries the address of the parish script (#k=…). It is not written in this file; only its fingerprint is, so that no other address is ever used. */
+const PRINT="c111ad21017cc20c7b52c44de2d8fabf93fdbd0c2ac57c49438d7350940c1a1d";let api="";
+const useKey=async t=>{const k=(String(t).match(/AKfy[\w-]{40,}/)||[""])[0];if(!k)return false;
+ const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(k)))].map(b=>b.toString(16).padStart(2,"0")).join("");if(h!=PRINT)return false;
+ api=`https://script.google.com/macros/s/${k}/exec`;try{localStorage.setItem("slcc-key",k)}catch(e){}return true};
+const post=async(f,a)=>(await fetch(api,{method:"POST",body:JSON.stringify({f,a:[cred.code,...a]})})).json();
+/* Google drops a request now and then: reading is tried twice, saving never is (it could save twice) */
+const call=async(f,...a)=>{let q;try{q=f=="listEvents"?await post(f,a).catch(()=>new Promise(r=>setTimeout(r,1200)).then(()=>post(f,a))):await post(f,a)}catch(e){throw Object.assign(Error("未能連線，請檢查網絡"),{net:1})}if(q.error)throw Error(q.error);return q.ok};
+const why=e=>String(e&&e.message||e).replace(/^(Error|Exception): /,"");
+let busy=Promise.resolve();
+function write(id,v,msg,noundo){
+ if(RO){toast("你只有查看權限，不能修改");return false}
+ if(mode!="ok"){toast(mode=="off"?"離線時不能修改":"仍在載入，請稍候");return false}
+ if(id in pend){toast("此項目仍在儲存，請稍候");return false}
+ const was=base.get(id)||null;v=item({...raw(v),rev:was?was.rev:""});pend[id]=v;status();draw();
+ busy=busy.then(()=>call("saveEvent",cred.who,raw(v),was?was.rev:"")).then(o=>{delete pend[id];const n=item(o);base.set(n.id,n);if(!noundo)undo.push([n.id,was||{...n,st:"取消",pub:false}]);if(msg)toast(msg)},
+  e=>{if(!e.net){delete pend[id];toast("未能儲存："+why(e));return load(1)}const sg=x=>{const o=raw(x);return JSON.stringify([o.title,o.date,o.date2,o.start,o.end,o.cat,o.rec,o.place,o.status,o.pub,o.note,o.group,o.coord,o.dep,o.inote])},had=new Set(base.keys());return load(1).then(ok=>{delete pend[id];const n=ok&&(was?base.get(id):[...base.values()].find(x=>!had.has(x.id)&&sg(x)==sg(v)));if(n&&sg(n)==sg(v)){if(!noundo)undo.push([n.id,was||{...n,st:"取消",pub:false}]);toast(msg||"已儲存")}else toast(ok?"未能儲存：連線中斷，請再試":"連線中斷，未能確認是否已儲存，請稍後查看")})}).then(()=>{status();draw()});
+ return true}
+const doUndo=()=>{const u=undo.pop();if(u&&!write(u[0],u[1],"已復原",1))undo.push(u);draw()};
+const move=(e,k,m)=>{const v={...e};if(k){const n=e.a?days(e.a,e.b):0;v.a=k;v.b=plus(k,n)}else{v.a=v.b=0;v.m=m}
+ write(e.id,v,k?`「${e.ti}」已移到${fmt(k)}（星期${W[dt(k).getDay()]}）${e.pub?"":"，尚未在網站公開"}`:`「${e.ti}」改為未定日期`)};
+
+/* dragging */
+const under=(x,y)=>{const l=document.elementsFromPoint(x,y),u=l.find(n=>n.matches?.(".u"));return u||l.find(n=>n.matches?.(".d,.md"))};
+let skip=0;
+document.addEventListener("pointerdown",v=>{skip=0;const b=v.target.closest?.("[data-id]");if(PUB||RO||!b||v.button||v.pointerType=="touch"||$("ov").open)return;
+ const e=get(b.dataset.id),g=under(v.clientX,v.clientY);drag={e,x:v.clientX,y:v.clientY,cy:v.clientY,g:e.b>e.a&&g?.dataset.k?days(e.a,+g.dataset.k):0}});
+const aim=()=>{const n=under(drag.cx,drag.cy);if(n!=drag.n){drag.n?.classList.remove("drop");n?.classList.add("drop");drag.n=n}
+ const k=n?.dataset.k?plus(+n.dataset.k,-drag.g):0;$("gh").textContent=drag.e.ti+(n?" → "+(k?fmt(k):"未定日期"):"");$("gh").style.cssText=`left:${Math.min(drag.cx+14,innerWidth-$("gh").offsetWidth-8)}px;top:${drag.cy+16}px`};
+const roll=()=>{if(!drag?.on)return;const y=drag.cy,s=y<60?-14:y>innerHeight-60?14:0;if(s){scrollBy(0,s);aim()}requestAnimationFrame(roll)};
+document.addEventListener("pointermove",v=>{if(!drag)return;drag.cx=v.clientX;drag.cy=v.clientY;
+ if(!drag.on){if(Math.hypot(v.clientX-drag.x,v.clientY-drag.y)<6)return;drag.on=1;document.body.classList.add("drag");requestAnimationFrame(roll)}aim()});
+const end=ok=>{const d=drag;drag=null;if(!d?.on)return;skip=1;document.body.classList.remove("drag");d.n?.classList.remove("drop");$("gh").textContent="";
+ if(ok&&d.n){if(d.n.dataset.k){const k=plus(+d.n.dataset.k,-d.g);if(k!=d.e.a)move(d.e,k)}else if(d.e.a||d.e.m!=+d.n.dataset.m)move(d.e,0,+d.n.dataset.m)}
+ if(late){late=0;draw()}};
+document.addEventListener("pointerup",()=>end(1));document.addEventListener("pointercancel",()=>end(0));
+
+/* dialogs */
+const ov=$("ov"),box=$("in"),framed=self!=top&&PUB;let clickY=0;addEventListener("click",v=>clickY=v.clientY,true);
+const show=()=>{if(framed)ov.style.margin=Math.max(16,clickY-140)+"px auto 0";if(!ov.open)ov.showModal();ov.scrollTop=0};
+const iso=k=>k?`2027-${String(k/100|0).padStart(2,"0")}-${String(k%100).padStart(2,"0")}`:"",un=s=>s?+s.slice(5,7)*100+ +s.slice(8):0;
+let cur=null;
+function form(e){if(RO){view(e);return}cur=e;const old=base.has(e.id),[s,z]=(e.t||"").split("–"),tm=x=>x?x.padStart(5,"0"):"",op=(l,v)=>l.map(x=>`<option${x==v?" selected":""}>${x}</option>`).join("");
+ box.innerHTML=`<h3>${old?"編輯項目":"新增項目"}</h3><form id="fm">
+<label class="w">名稱<input id="i-ti" required maxlength="120" value="${esc(e.ti)}"></label>
+<label>開始日期<input id="i-a" type="date" min="2027-01-01" max="2027-12-31" value="${iso(e.a)}"></label><label>結束日期（多日活動）<input id="i-b" type="date" min="2027-01-01" max="2027-12-31" value="${e.b>e.a?iso(e.b):""}"></label>
+<label>開始時間<input id="i-s" type="time" value="${esc(tm(s))}"></label><label>結束時間<input id="i-z" type="time" value="${esc(tm(z))}"></label>
+<label>類別<select id="i-k">${op(["禮儀","活動"],e.cat)}</select></label><label>狀態<select id="i-st">${op(["已確定","待補資料","建議新增","取消"],e.st)}</select></label>
+<label class="w">地點<input id="i-p" value="${esc(e.p)}"></label>
+<label class="w">公開備註（網站會顯示）<textarea id="i-n" rows="2">${esc(e.n)}</textarea></label>
+<label class="w"><input type="checkbox" id="i-pub"${e.pub?" checked":""}>在網站年曆公開</label>
+<label class="w"><input type="checkbox" id="i-rec"${e.rec?" checked":""}>每月恆常項目</label>
+<label>負責協作善會<input id="i-g" value="${esc(e.g)}"></label><label>代表議會統籌員<input id="i-c" value="${esc(e.c)}"></label>
+<label>副統籌員<input id="i-c2" value="${esc(e.c2)}"></label><label>未定日期時放在<select id="i-m">${[...Array(13)].map((_,i)=>`<option value="${i}"${i==(e.a?e.a/100|0:e.m)?" selected":""}>${i?i+"月":"全年"}</option>`).join("")}</select></label>
+<label class="w">內部備註（網站不會顯示）<textarea id="i-ni" rows="2">${esc(e.ni)}</textarea></label>
+<div class="w btns"><button class="chip go">儲存</button>${old?`<button type="button" class="chip" id="b-hide">${hid.has(e.id)?"重新顯示":"在我的畫面隱藏"}</button><button type="button" class="chip" id="b-copy">複製</button>${e.st=="取消"?"":`<button type="button" class="chip" id="b-del">取消此項目</button>`}`:""}</div></form>`;show()}
+const rvs=e=>META.reviews.filter(v=>e.act?v.act==e.act:v.other&&(v.other.includes(e.ti)||e.ti.includes(v.other)));
+const rv=(v,t)=>{const f=(l,x)=>x?`<p><span class="m">${l}：</span>${esc(x)}</p>`:"";return`<div class="rv">${t?`<b>${esc(v.act.startsWith("其他")&&v.other||v.act)}</b>`:""}<p class="m">${esc([v.date,v.by,v.n&&v.n+" 人"].filter(Boolean).join(" · "))}</p>`+f("做得好",v.good)+f("需要改善",v.bad)+f("給下次負責人",v.tip)+f("建議提早準備",v.weeks&&(/^\d+$/.test(v.weeks)?v.weeks+" 星期":v.weeks))+f("預算及支出",v.money)+f("聯絡人／供應商",v.who)+"</div>"};
+const fill=e=>{const u=META.forms.review;if(!u)return"";const p=new URLSearchParams({usp:"pp_url"});if(e.act)p.set("entry.1517946309",e.act);else{p.set("entry.1517946309","其他／新活動（請在下一題填寫名稱）");p.set("entry.1079280157",e.ti)}if(e.a)p.set("entry.1518568030",iso(e.a));return u+"?"+p};
+const view=e=>{cur=e;const f=(l,v)=>v?`<p><span class="m">${l}：</span>${esc(v)}</p>`:"",p=prepOf(e),R=e.k=="rec"?[]:rvs(e),u=e.k=="rec"?"":fill(e);let pd="";
+ if(p&&e.a){const d=dt(e.a);d.setDate(d.getDate()-p.weeks*7);pd=`建議 ${p.weeks} 星期前開始（${dd(d)}）`}
+ box.innerHTML=`<p class="m">${e.a?`${fmt(e.a)} 星期${W[dt(e.a).getDay()]} · ${sea(e.a)[2]}`:`未定日期（${e.m?e.m+"月":"全年"}）`}</p><h3>${esc(e.ti)}</h3><p>${esc([e.b>e.a?span(e):"",e.t].filter(Boolean).join("　"))}</p>`+f("地點",e.p)+f("類別",e.cat)+f("狀態",e.st)+f("網站年曆",e.pub?"公開":"不公開")+f("公開備註",e.n)+f("負責協作善會",e.g)+f("代表議會統籌員",e.c)+f("副統籌員",e.c2)+f("準備",pd)+f("內部備註",e.ni)+
+ `<p class="btns" style="margin-top:14px">${RO?"":'<button type="button" class="chip go" id="b-edit">編輯</button>'}${u?`<a class="chip" target="_blank" rel="noopener" href="${esc(u)}">填寫檢討</a>`:""}${RO&&META.forms.change?`<a class="chip" target="_blank" rel="noopener" href="${esc(META.forms.change)}">申請更改</a>`:""}<button type="button" class="chip" id="b-hide">${hid.has(e.id)?"重新顯示":"在我的畫面隱藏"}</button></p>`+
+ (e.k=="rec"?"":`<h4>過往檢討</h4>${R.map(v=>rv(v)).join("")||'<p class="m">未有檢討。活動後請填寫，讓下次的負責人參考。</p>'}`);show()};
+const reviews=()=>{box.innerHTML=`<h3>過往檢討</h3>${META.reviews.slice().reverse().map(v=>rv(v,1)).join("")||'<p class="m">未有檢討。活動後，點選該活動，再按「填寫檢討」。</p>'}`;show()};
+const nid=()=>"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fresh=k=>form({id:nid(),a:k,b:k,m:0,t:"",ti:"",k:A,cat:"活動",st:"已確定",pub:true,n:""});
+box.addEventListener("submit",v=>{v.preventDefault();const g=i=>$("i-"+i).value.trim();
+ if(v.target.id=="login"){cred.who=g("who");cred.code=g("code");$("lm").textContent="載入中…";load().then(ok=>{if(ok){keep();ov.close()}});return}
+ if(v.target.id!="fm")return;const e={...cur};if(!g("ti"))return;
+ if(g("z")&&!g("s")){toast("請先填寫開始時間");return}
+ e.ti=g("ti");e.a=un(g("a"));e.b=e.a?Math.max(e.a,un(g("b"))):0;e.t=g("s")+(g("z")?"–"+g("z"):"");e.cat=g("k");e.st=g("st");e.p=g("p");e.n=g("n");e.ni=g("ni");e.g=g("g");e.c=g("c");e.c2=g("c2");e.m=+g("m");e.pub=$("i-pub").checked&&e.st!="取消";e.rec=$("i-rec").checked;
+ if(write(e.id,e,"已儲存"))ov.close()});
+function day(k){const l=[...hol,...all().filter(seen).sort(srt)].filter(e=>e.a&&k>=e.a&&k<=e.b);
+ box.innerHTML=`<h3>${fmt(k)} 星期${W[dt(k).getDay()]}</h3><p class="m">${sea(k)[2]}</p>${PUB?l.map(info).join("")||"<p>沒有項目</p>":l.map(e=>e.id?`<button class="day" data-id="${esc(e.id)}"><b>${esc(e.ti)}</b><br><span class="m">${esc([e.t,e.n].filter(Boolean).join("　"))}</span></button>`:`<p class="q">${esc(e.ti)}</p>`).join("")+(RO?(l.length?"":"<p>沒有項目</p>"):`<p><button class="chip go" id="b-new" data-d="${k}">在這天新增</button></p>`)}`;show()}
+const info=e=>e.id?`<h3>${esc(e.ti)}</h3><p>${esc([e.b>e.a?span(e):"",e.t||(e.b>e.a||e.k=="rec"?"":"全日")].filter(Boolean).join("　"))}</p>${e.p?`<p>地點：${esc(e.p)}</p>`:""}${e.n?`<p class="m">${esc(e.n)}</p>`:""}`:`<p class="q">${esc(e.ti)}</p>`;
+const one=e=>{box.innerHTML=`<p class="m">${fmt(e.a)} 星期${W[dt(e.a).getDay()]} · ${sea(e.a)[2]}</p>${info(e)}`;show()};
+function pick(){const l=all().filter(e=>e.st!="取消").sort((x,y)=>(x.a||x.m*100+99||9999)-(y.a||y.m*100+99||9999)||srt(x,y));
+ box.innerHTML=`<h3>逐項顯示／隱藏</h3><label>搜尋<input id="i-find" type="search" placeholder="名稱或月份，例：拜苦路、12/"></label><p class="btns" style="margin:10px 0"><button class="chip" id="b-on">顯示所列項目</button><button class="chip" id="b-off">隱藏所列項目</button></p><div id="ls">${l.map(e=>`<label class="li" data-s="${esc((e.a?`${e.a/100|0}/${e.a%100} `:"未定 ")+e.ti)}"><input type="checkbox" data-h="${esc(e.id)}"${e.hide?"":" checked"}><span>${e.a?`${e.a/100|0}/${e.a%100}`:"未定"}</span>${esc(e.ti)}</label>`).join("")}</div>`;show()}
+box.addEventListener("input",v=>{if(v.target.id=="i-find"){const t=v.target.value.trim().toLowerCase();for(const r of $("ls").children)r.style.display=!t||(/^\d+\/$/.test(t)?r.dataset.s.startsWith(t):r.dataset.s.toLowerCase().includes(t))?"":"none"}});
+const setHide=(id,h)=>{h?hid.add(id):hid.delete(id);try{localStorage.setItem("slcc-hide",JSON.stringify([...hid]))}catch(e){}clearTimeout(ht);ht=setTimeout(draw,30);return true};let ht;
+box.addEventListener("change",v=>{const id=v.target.dataset.h;if(id&&!setHide(id,!v.target.checked))v.target.checked=!v.target.checked});
+document.addEventListener("click",v=>{if(skip){skip=0;return}const t=v.target,b=t.closest("[data-id],[data-k]"),id=t.id;
+ if(b)b.dataset.id?view(get(b.dataset.id)):day(+b.dataset.k);
+ else if(t==ov||id=="x")ov.close();else if(id=="add")fresh(0);else if(id=="b-new")fresh(+t.dataset.d);else if(id=="list")pick();else if(id=="undo")doUndo();else if(id=="b-edit")form(get(cur.id));else if(id=="b-more"){SN+=3;draw()}else if(id=="revs")reviews();else if(id=="inst")install();else if(id=="more"){const x=$("flt").classList.toggle("on");$("more").setAttribute("aria-expanded",x)}else if(id=="who"){if(RO)login();else if(Object.keys(pend).length)toast("仍在儲存，請稍候");else{cred.code="";keep();undo=[];load().then(ok=>ok&&toast("已登出編輯"))}}
+ else if(id=="b-hide"){const h=!hid.has(cur.id);setHide(cur.id,h);toast(h?"已在你的畫面隱藏":"已重新顯示");ov.close()}
+ else if(id=="b-del"){if(write(cur.id,{...get(cur.id),st:"取消",pub:false},"已取消，網站不再顯示。可按「復原」還原"))ov.close()}
+ else if(id=="b-copy")form({...cur,id:nid(),rev:""});
+ else if(id=="b-on"||id=="b-off")for(const r of $("ls").children)if(r.style.display!="none"){const c=r.firstElementChild;if(!setHide(c.dataset.h,id=="b-off"))break;c.checked=id=="b-on"}});
+document.addEventListener("keydown",v=>{if(v.key=="Escape"&&drag)end(0);if(!PUB&&!RO&&(v.ctrlKey||v.metaKey)&&v.key=="z"&&!v.shiftKey&&!ov.open){v.preventDefault();doUndo()}});
+for(const k in F){const b=$("f-"+k);if(!b)continue;b.setAttribute("aria-pressed",!!F[k]);b.onclick=()=>{F[k]=F[k]?0:1;b.setAttribute("aria-pressed",!!F[k]);try{localStorage.setItem("slcc-linear",JSON.stringify(F))}catch(e){}draw()}}
+try{V=localStorage.getItem("slcc-view")||(innerWidth<900?"soon":"linear")}catch(e){}
+if(/^#(soon|linear|month)$/.test(location.hash))V=location.hash.slice(1);
+for(const v of["soon","linear","month"])$("v-"+v).onclick=()=>{V=v;try{localStorage.setItem("slcc-view",v)}catch(e){}draw()};
+draw();let lw=innerWidth;addEventListener("resize",()=>{if(innerWidth!=lw){lw=innerWidth;draw()}});document.fonts?.ready.then(draw);
+
+function login(msg){box.innerHTML=`<h3>編輯者登入</h3><p class="m">查看年曆不需要登入。編輯者請輸入姓名及密碼，姓名會記錄在更改紀錄。</p><form id="login"><label class="w">姓名<input id="i-who" required maxlength="40" autocomplete="name" value="${esc(cred.who)}"></label><label class="w">編輯密碼<input id="i-code" type="password" required autocomplete="current-password"></label><p class="w q" id="lm" role="alert">${esc(msg||"")}</p><div class="w btns"><button class="chip go">登入</button></div></form>`;show()}
+const keep=()=>{try{localStorage.setItem("slcc-cred",JSON.stringify(cred))}catch(e){}};
+let seq=0,last=0;
+const take=l=>{role(!l.edit);META=l;acts=new Map(l.items.map(o=>[o.id,o.act]));base=new Map(l.items.map(o=>[o.id,item(o)]))};
+const stored=()=>{try{const[t,l]=JSON.parse(localStorage.getItem("slcc-data"));stamp=t;take(l);return true}catch(e){return false}};
+function load(quiet){const me=++seq;return call("listEvents").then(l=>{if(me!=seq)return true;stamp=new Date().toLocaleString("zh-HK",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});last=Date.now();take(l);mode="ok";try{localStorage.setItem("slcc-data",JSON.stringify([stamp,l]))}catch(e){}status();draw();return true},e=>{const m=why(e);
+ if(cred.code&&/密碼/.test(m)){cred.code="";keep();if(!$("login"))login(m);else $("lm").textContent=m;load(1);return false}
+ if(e.net&&base.size){mode="off";status();if($("lm"))$("lm").textContent=m;return false}
+ if(!quiet||mode!="ok"){mode="err";status();if($("lm"))$("lm").textContent=m}return false})}
+const gate=m=>{box.innerHTML=`<h3>議會年曆</h3><p>請用議會發出的連結開啟此應用程式，或把連結貼在下面。</p><form id="gate"><label class="w">議會連結<input id="i-key" required autocomplete="off" inputmode="url"></label><p class="w q" id="lm" role="alert">${esc(m||"")}</p><div class="w btns"><button class="chip go">開啟</button></div></form>`;show()};
+ov.addEventListener("close",()=>{if(!api)gate()});ov.addEventListener("cancel",v=>{if(!api)v.preventDefault()});
+const begin=()=>{if(stored())draw();load(base.size>0)};
+box.addEventListener("submit",async v=>{if(v.target.id!="gate")return;if(await useKey($("i-key").value)){ov.close();begin()}else $("lm").textContent="連結不正確，請向堂區查詢"});
+role(true);(async()=>{let k="";try{k=localStorage.getItem("slcc-key")||""}catch(e){}if(await useKey(location.hash)||await useKey(k))begin();else gate(/AKfy/.test(location.hash)?"連結不正確或已更新，請向堂區索取新連結":"")})();
+addEventListener("hashchange",async()=>{if(!api&&await useKey(location.hash)){ov.close();begin()}});
+const idle=()=>api&&/ok|off|err/.test(mode)&&!document.hidden&&!drag&&!Object.keys(pend).length&&!ov.open;
+setInterval(()=>{if(idle())load(1)},180000);addEventListener("online",()=>{if(idle())load(1)});
+document.addEventListener("visibilitychange",()=>{if(new Date().toDateString()!=T0.toDateString()){T0.setTime(Date.now());T0.setHours(0,0,0,0);draw()}if(idle()&&Date.now()-last>30000)load(1)});
+/* installing. iPhone keeps the opened address (with the key) only when there is no manifest, so it gets none. */
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1),app=matchMedia("(display-mode:standalone)").matches||navigator.standalone;let ask=null;
+if(!ios){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.append(l)}
+addEventListener("beforeinstallprompt",v=>{v.preventDefault();ask=v;$("inst").hidden=false});addEventListener("appinstalled",()=>$("inst").hidden=true);if(ios&&!app)$("inst").hidden=false;
+const install=()=>{if(ask){ask.prompt();ask=null;$("inst").hidden=true}else{box.innerHTML=`<h3>安裝到 iPhone／iPad</h3><p>1. 用 Safari 開啟此頁。</p><p>2. 按「分享」按鈕。</p><p>3. 選「加入主畫面」，再按「加入」。</p><p class="m">之後可從主畫面的「議會年曆」圖示開啟。</p>`;show()}};
+if("serviceWorker"in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js");
+
+}
+</script>
+</body>
+</html>
